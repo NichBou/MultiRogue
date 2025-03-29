@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://do4wx4u38c6a4"]
+
+[ext_resource type="PackedScene" uid="uid://d3lt4trm1v38" path="res://scenes/character/character.tscn" id="1_1fn0a"]
+[ext_resource type="PackedScene" uid="uid://dipnhopb5q12j" path="res://scenes/grass/mini_grass.tscn" id="2_0k03b"]
+[ext_resource type="PackedScene" uid="uid://dprasp8dr6li8" path="res://scenes/camera/topdown_camera.tscn" id="2_iyvcd"]
+
+[node name="Main" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_1fn0a")]
+position = Vector2(82, -47)
+
+[node name="Grass" type="Node2D" parent="."]
+
+[node name="MiniGrass" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(-66, -30)
+
+[node name="MiniGrass2" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(-82, 38)
+
+[node name="MiniGrass3" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(60, 30)
+
+[node name="MiniGrass4" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(44, -29)
+
+[node name="MiniGrass5" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(-5, 37)
+
+[node name="MiniGrass6" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(10, -86)
+
+[node name="MiniGrass7" parent="Grass" instance=ExtResource("2_0k03b")]
+position = Vector2(-139, -91)
+
+[node name="TopdownCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_iyvcd")]
+target = NodePath("../Player")

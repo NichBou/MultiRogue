@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dprasp8dr6li8"]
+
+[ext_resource type="Script" uid="uid://fec86puifglm" path="res://src/topdown_camera.gd" id="1_e7ouu"]
+
+[node name="TopdownCamera" type="Node2D"]
+script = ExtResource("1_e7ouu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.75, 0.75)

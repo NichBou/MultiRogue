@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://dipnhopb5q12j"]
+
+[ext_resource type="Texture2D" uid="uid://ch7aqo84a4mmc" path="res://assets/sprites/grass/mini_grass.png" id="1_bnl6j"]
+
+[node name="MiniGrass" type="Node2D"]
+y_sort_enabled = true
+
+[node name="MiniGrass" type="Sprite2D" parent="."]
+position = Vector2(0, 2.5)
+texture = ExtResource("1_bnl6j")
+offset = Vector2(0, -2.5)
