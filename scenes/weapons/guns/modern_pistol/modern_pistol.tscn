@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b65hbllapr2k1"]
+
+[ext_resource type="Texture2D" uid="uid://da0rc7p2s34i6" path="res://assets/sprites/weapons/guns/modern_pistol/modern_pistol.png" id="1_cxgda"]
+
+[node name="ModernPistol" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_cxgda")
