@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 const SPEED: float = 90.0
-const WALK_BACKWARDS_ANGLE: float = deg_to_rad(90)
 
 @onready var animation_tree = $AnimationTree
 var input_vector: Vector2
@@ -24,9 +23,8 @@ func get_velocity_blend_value() -> float:
 
 func get_camera_blend_position() -> float:
 	var mouse_vector: Vector2 = get_global_mouse_position() - global_position
-	var is_mouse_facing_walk_direction: bool = abs(input_vector.angle_to(mouse_vector)) > WALK_BACKWARDS_ANGLE
 	
-	return -1 if is_mouse_facing_walk_direction else 1
+	return mouse_vector.dot(input_vector)
 
 func set_sprite_flip_position() -> void:
 	$AnimatedSprite2D.flip_h = get_global_mouse_position().x < global_position.x
