@@ -1,7 +1,9 @@
-[gd_scene load_steps=25 format=3 uid="uid://d3lt4trm1v38"]
+[gd_scene load_steps=27 format=3 uid="uid://d3lt4trm1v38"]
 
 [ext_resource type="Script" uid="uid://b6dtv8ftofoyh" path="res://src/character.gd" id="1_g2xef"]
 [ext_resource type="Texture2D" uid="uid://dnvjxs66ia8fp" path="res://assets/sprites/character/character_spreadsheet.png" id="1_pphc0"]
+[ext_resource type="Script" uid="uid://hcgehjdrhslc" path="res://src/weapon_pivot.gd" id="4_f8hpl"]
+[ext_resource type="PackedScene" uid="uid://b65hbllapr2k1" path="res://scenes/weapons/guns/modern_pistol/modern_pistol.tscn" id="4_fgi2k"]
 [ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="6_3pc12"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_178x6"]
@@ -246,13 +248,6 @@ z_index = 2
 shape = SubResource("CapsuleShape2D_178x6")
 debug_color = Color(1.2514e-06, 0.614662, 0.606105, 0.42)
 
-[node name="HandL" type="Sprite2D" parent="."]
-visible = false
-z_index = -1
-position = Vector2(4, 4)
-texture = ExtResource("6_3pc12")
-offset = Vector2(0.5, 0)
-
 [node name="HandR" type="Sprite2D" parent="."]
 visible = false
 z_index = 1
@@ -273,3 +268,17 @@ libraries = {
 tree_root = SubResource("AnimationNodeBlendSpace2D_udwm6")
 anim_player = NodePath("../AnimationPlayer")
 parameters/blend_position = Vector2(-0.881995, 0.934066)
+
+[node name="WeaponPivot" type="Node2D" parent="."]
+script = ExtResource("4_f8hpl")
+
+[node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
+
+[node name="ModernPistol" parent="WeaponPivot/WeaponHolder" instance=ExtResource("4_fgi2k")]
+position = Vector2(17, 0)
+
+[node name="HandL" type="Sprite2D" parent="WeaponPivot"]
+position = Vector2(12, 2)
+rotation = -0.0145786
+texture = ExtResource("6_3pc12")
+offset = Vector2(0.5, 0)

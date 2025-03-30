@@ -21,6 +21,10 @@ window/stretch/mode="canvas_items"
 window/stretch/scale=3.0
 window/vsync/vsync_mode=0
 
+[dotnet]
+
+project/assembly_name="TestingProject"
+
 [input]
 
 left={
