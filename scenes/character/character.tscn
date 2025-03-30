@@ -272,4 +272,4 @@ libraries = {
 [node name="AnimationTree" type="AnimationTree" parent="."]
 tree_root = SubResource("AnimationNodeBlendSpace2D_udwm6")
 anim_player = NodePath("../AnimationPlayer")
-parameters/blend_position = Vector2(-0.472019, 0.123482)
+parameters/blend_position = Vector2(0.220195, 0.395604)
