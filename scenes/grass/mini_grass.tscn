@@ -5,6 +5,5 @@
 [node name="MiniGrass" type="Node2D"]
 
 [node name="MiniGrass" type="Sprite2D" parent="."]
-position = Vector2(0, 2.5)
 texture = ExtResource("1_bnl6j")
 offset = Vector2(0, -2.5)

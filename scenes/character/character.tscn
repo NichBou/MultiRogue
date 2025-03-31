@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b6dtv8ftofoyh" path="res://src/character.gd" id="1_g2xef"]
 [ext_resource type="Texture2D" uid="uid://dnvjxs66ia8fp" path="res://assets/sprites/character/character_spreadsheet.png" id="1_pphc0"]
-[ext_resource type="Script" uid="uid://hcgehjdrhslc" path="res://src/weapon_pivot.gd" id="4_f8hpl"]
+[ext_resource type="Script" path="res://src/weapon_pivot.gd" id="4_f8hpl"]
 [ext_resource type="PackedScene" uid="uid://b65hbllapr2k1" path="res://scenes/weapons/guns/modern_pistol/modern_pistol.tscn" id="4_fgi2k"]
 [ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="6_3pc12"]
 
@@ -245,6 +245,7 @@ script = ExtResource("1_g2xef")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 2
+position = Vector2(0, -10)
 shape = SubResource("CapsuleShape2D_178x6")
 debug_color = Color(1.2514e-06, 0.614662, 0.606105, 0.42)
 
@@ -256,6 +257,7 @@ texture = ExtResource("6_3pc12")
 offset = Vector2(0.5, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -10)
 sprite_frames = SubResource("SpriteFrames_n1uh7")
 animation = &"idle"
 
@@ -270,6 +272,7 @@ anim_player = NodePath("../AnimationPlayer")
 parameters/blend_position = Vector2(-0.881995, 0.934066)
 
 [node name="WeaponPivot" type="Node2D" parent="."]
+position = Vector2(0, -10)
 script = ExtResource("4_f8hpl")
 
 [node name="WeaponHolder" type="Node2D" parent="WeaponPivot"]
