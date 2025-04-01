@@ -9,13 +9,13 @@ func _process(_delta: float) -> void:
 	input_vector = Input.get_vector("left", "right", "up", "down")
 	
 	var blend_vector = Vector2(get_camera_blend_position(), get_velocity_blend_value())
-	animation_tree.set("parameters/blend_position", blend_vector)
+	animation_tree.set("parameters/move/blend_position", blend_vector)
 	
 	set_sprite_flip_position()
 
-func _physics_process(_delta: float) -> void:
-	velocity = input_vector * SPEED
-	move_and_slide()
+#func _physics_process(_delta: float) -> void:
+	#velocity = input_vector * SPEED
+	#move_and_slide()
 
 
 func get_velocity_blend_value() -> float:

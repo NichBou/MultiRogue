@@ -1,9 +1,13 @@
-[gd_scene load_steps=27 format=3 uid="uid://d3lt4trm1v38"]
+[gd_scene load_steps=32 format=3 uid="uid://d3lt4trm1v38"]
 
 [ext_resource type="Script" uid="uid://b6dtv8ftofoyh" path="res://src/character.gd" id="1_g2xef"]
 [ext_resource type="Texture2D" uid="uid://dnvjxs66ia8fp" path="res://assets/sprites/character/character_spreadsheet.png" id="1_pphc0"]
-[ext_resource type="Script" path="res://src/weapon_pivot.gd" id="4_f8hpl"]
+[ext_resource type="Script" uid="uid://c5txv3yem6wnc" path="res://src/state_machines/character/CharacterMoveInputComponent.cs" id="2_q52vl"]
+[ext_resource type="Script" uid="uid://biwfy4ielwp4c" path="res://src/state_machines/character/IdleState.cs" id="3_bblvu"]
+[ext_resource type="Script" uid="uid://bnnvuaphm1xl5" path="res://src/state_machines/StateMachine.cs" id="3_l884r"]
+[ext_resource type="Script" uid="uid://hcgehjdrhslc" path="res://src/weapon_pivot.gd" id="4_f8hpl"]
 [ext_resource type="PackedScene" uid="uid://b65hbllapr2k1" path="res://scenes/weapons/guns/modern_pistol/modern_pistol.tscn" id="4_fgi2k"]
+[ext_resource type="Script" uid="uid://djkuqs1hjc12m" path="res://src/state_machines/character/RunState.cs" id="4_q52vl"]
 [ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="6_3pc12"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_178x6"]
@@ -219,33 +223,53 @@ _data = {
 &"walk": SubResource("Animation_ekmu0")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_o7a7t"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_q52vl"]
 animation = &"idle"
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kkcor"]
-animation = &"run"
-
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_s1ove"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l884r"]
 animation = &"walk"
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_udwm6"]
-blend_point_0/node = SubResource("AnimationNodeAnimation_o7a7t")
-blend_point_0/pos = Vector2(0, 0.1)
-blend_point_1/node = SubResource("AnimationNodeAnimation_kkcor")
-blend_point_1/pos = Vector2(0.05, 0.5)
-blend_point_2/node = SubResource("AnimationNodeAnimation_s1ove")
-blend_point_2/pos = Vector2(-0.05, 0.5)
-min_space = Vector2(-1, 0)
-snap = Vector2(0.05, 0.1)
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0rlhq"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_oe6dy"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_l884r")
+blend_point_0/pos = -1.0
+blend_point_1/node = SubResource("AnimationNodeAnimation_0rlhq")
+blend_point_1/pos = 1.0
 blend_mode = 1
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_cuvpk"]
+states/End/position = Vector2(781, 127)
+states/Start/position = Vector2(188, 136)
+states/idle/node = SubResource("AnimationNodeAnimation_q52vl")
+states/idle/position = Vector2(378, 127)
+states/move/node = SubResource("AnimationNodeBlendSpace1D_oe6dy")
+states/move/position = Vector2(552, 127)
+graph_offset = Vector2(-256, -62)
 
 [node name="Character" type="CharacterBody2D"]
 y_sort_enabled = true
 script = ExtResource("1_g2xef")
 
-[node name="StateMachine" type="Node2D" parent="."]
+[node name="MoveInputComponent" type="Node2D" parent="."]
+script = ExtResource("2_q52vl")
 
-[node name="Idle" type="Node2D" parent="StateMachine"]
+[node name="StateMachine" type="Node2D" parent="." node_paths=PackedStringArray("InitialState", "DefaultState", "MoveInputComponent", "AnimationTree", "CharacterBody")]
+script = ExtResource("3_l884r")
+InitialState = NodePath("Idle")
+DefaultState = NodePath("Idle")
+MoveInputComponent = NodePath("../MoveInputComponent")
+AnimationTree = NodePath("../AnimationTree")
+CharacterBody = NodePath("..")
+
+[node name="Idle" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("RunState")]
+script = ExtResource("3_bblvu")
+RunState = NodePath("../Run")
+
+[node name="Run" type="Node2D" parent="StateMachine"]
+scale = Vector2(1.08779, 1.01032)
+script = ExtResource("4_q52vl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 2
@@ -271,9 +295,9 @@ libraries = {
 }
 
 [node name="AnimationTree" type="AnimationTree" parent="."]
-tree_root = SubResource("AnimationNodeBlendSpace2D_udwm6")
+tree_root = SubResource("AnimationNodeStateMachine_cuvpk")
 anim_player = NodePath("../AnimationPlayer")
-parameters/blend_position = Vector2(-0.881995, 0.934066)
+parameters/move/blend_position = -0.205776
 
 [node name="WeaponPivot" type="Node2D" parent="."]
 position = Vector2(0, -10)
