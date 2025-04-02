@@ -5,32 +5,27 @@ namespace MultiRogue.weapons.hitscan.modern_pistol;
 
 public partial class ModernPistol : HitScanWeapon
 {
-    [Export]
-    public Timer LaserTimer { get; set; } = null!;
-    
-    [Export]
-    public Line2D LaserLine { get; set; } = null!;
+	[Export]
+	public Timer LaserTimer { get; set; } = null!;
+	
+	[Export]
+	public PackedScene LaserParticles { get; set; } = null!;
+	
+	public override List<CollisionObject2D> Attack()
+	{
+		SpawnLaserParticles();
+		
+		return base.Attack();
+	}
 
-    public override List<CollisionObject2D> Attack()
-    {
-        ShowLaser();
-        
-        return base.Attack();
-    }
-
-    public override void _Ready()
-    {
-        LaserTimer.Timeout += HideLaser;
-    }
-
-    private void ShowLaser()
-    {
-        LaserTimer.Start();
-        LaserLine.Visible = true;
-    }
-
-    private void HideLaser()
-    {
-        LaserLine.Visible = false;
-    }
+	private void SpawnLaserParticles()
+	{
+		var particles = LaserParticles.Instantiate<Node2D>();
+		
+		var offsetNode = GetNode<Node2D>("Offset");
+		particles.GlobalPosition = offsetNode.GlobalPosition;
+		particles.GlobalRotation = offsetNode.GlobalRotation;
+		
+		GetTree().GetRoot().AddChild(particles);
+	}
 }

@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://b65hbllapr2k1"]
+[gd_scene load_steps=7 format=3 uid="uid://b65hbllapr2k1"]
 
 [ext_resource type="Texture2D" uid="uid://da0rc7p2s34i6" path="res://assets/sprites/weapons/guns/modern_pistol/modern_pistol.png" id="1_cxgda"]
 [ext_resource type="Script" uid="uid://dd548wcrwfuvw" path="res://src/weapons/hitscan/modern_pistol/ModernPistol.cs" id="1_n036r"]
 [ext_resource type="Script" uid="uid://b0reaf2sj6c2l" path="res://src/weapons/hitscan/HitScanWeaponInfo.cs" id="2_t1dw1"]
 [ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="3_n036r"]
+[ext_resource type="PackedScene" uid="uid://tc8pnb20rrjm" path="res://scenes/weapons/guns/modern_pistol/laser_particles.tscn" id="5_ll8at"]
 
 [sub_resource type="Resource" id="Resource_t1dw1"]
 script = ExtResource("2_t1dw1")
@@ -11,10 +12,10 @@ ShapeHitsMultipleObjects = true
 BaseDamage = 0
 metadata/_custom_type_script = "uid://b0reaf2sj6c2l"
 
-[node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("LaserTimer", "LaserLine", "Rays")]
+[node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("LaserTimer", "Rays")]
 script = ExtResource("1_n036r")
 LaserTimer = NodePath("LaserVisualTimer")
-LaserLine = NodePath("Offset/Line2D")
+LaserParticles = ExtResource("5_ll8at")
 Info = SubResource("Resource_t1dw1")
 Rays = [NodePath("Offset/RayCast2D")]
 
@@ -32,13 +33,6 @@ texture = ExtResource("3_n036r")
 
 [node name="RayCast2D" type="RayCast2D" parent="Offset"]
 target_position = Vector2(150, 0)
-
-[node name="Line2D" type="Line2D" parent="Offset"]
-visible = false
-points = PackedVector2Array(0, 0, 150, 0)
-width = 2.0
-default_color = Color(0.172549, 0.909804, 0.960784, 1)
-end_cap_mode = 2
 
 [node name="LaserVisualTimer" type="Timer" parent="."]
 wait_time = 0.05
