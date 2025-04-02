@@ -11,8 +11,10 @@ ShapeHitsMultipleObjects = true
 BaseDamage = 0
 metadata/_custom_type_script = "uid://b0reaf2sj6c2l"
 
-[node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("Rays")]
+[node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("LaserTimer", "LaserLine", "Rays")]
 script = ExtResource("1_n036r")
+LaserTimer = NodePath("LaserVisualTimer")
+LaserLine = NodePath("Offset/Line2D")
 Info = SubResource("Resource_t1dw1")
 Rays = [NodePath("Offset/RayCast2D")]
 
@@ -30,3 +32,14 @@ texture = ExtResource("3_n036r")
 
 [node name="RayCast2D" type="RayCast2D" parent="Offset"]
 target_position = Vector2(150, 0)
+
+[node name="Line2D" type="Line2D" parent="Offset"]
+visible = false
+points = PackedVector2Array(0, 0, 150, 0)
+width = 2.0
+default_color = Color(0.172549, 0.909804, 0.960784, 1)
+end_cap_mode = 2
+
+[node name="LaserVisualTimer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
