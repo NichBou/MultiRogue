@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://do4wx4u38c6a4"]
+[gd_scene load_steps=5 format=3 uid="uid://do4wx4u38c6a4"]
 
 [ext_resource type="PackedScene" uid="uid://d3lt4trm1v38" path="res://scenes/character/character.tscn" id="1_1fn0a"]
 [ext_resource type="PackedScene" uid="uid://dipnhopb5q12j" path="res://scenes/grass/mini_grass.tscn" id="2_0k03b"]
 [ext_resource type="PackedScene" uid="uid://dprasp8dr6li8" path="res://scenes/camera/topdown_camera.tscn" id="2_iyvcd"]
+[ext_resource type="PackedScene" uid="uid://dxdqg3nb57q60" path="res://scenes/entities/slime.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D"]
 y_sort_enabled = true
@@ -37,3 +38,20 @@ position = Vector2(-139, -91)
 
 [node name="TopdownCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_iyvcd")]
 target = NodePath("../Player")
+
+[node name="Slimes" type="Node2D" parent="."]
+
+[node name="Slime" parent="Slimes" instance=ExtResource("4_jyhfs")]
+position = Vector2(-70, -7)
+
+[node name="Slime2" parent="Slimes" instance=ExtResource("4_jyhfs")]
+position = Vector2(-44, 29)
+
+[node name="Slime3" parent="Slimes" instance=ExtResource("4_jyhfs")]
+position = Vector2(140, -29)
+
+[node name="Slime4" parent="Slimes" instance=ExtResource("4_jyhfs")]
+position = Vector2(42, -77)
+
+[node name="Slime5" parent="Slimes" instance=ExtResource("4_jyhfs")]
+position = Vector2(-37, -66)
