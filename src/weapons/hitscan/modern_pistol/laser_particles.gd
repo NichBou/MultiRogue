@@ -6,7 +6,7 @@ func _ready():
 	$AnimationPlayer.connect("animation_finished", on_anim_finished)
 	$AnimationPlayer.play("move")
 
-func on_anim_finished(anim_name):
+func on_anim_finished(_anim_name):
 	$Path2D/PathFollow2D/CpuParticles2D.emitting = false
 	$KillTimer.start()
 

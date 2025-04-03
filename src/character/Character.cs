@@ -27,17 +27,20 @@ public partial class Character : CharacterBody2D
 
 	public override void _Input(InputEvent @event)
 	{
-		if (!@event.IsAction("Attack") || !@event.IsPressed()) 
-			return;
+		ProcessInputForWeapon(@event);
+	}
 
+	private void ProcessInputForWeapon(InputEvent @event)
+	{
 		if (_currentWeapon == null) 
 			return;
 		
-		var result = _currentWeapon.Attack();
+		if (!@event.IsPressed())
+			return;
 
-		foreach (var collisionObject2D in result)
+		if (@event.IsAction("PrimaryAttack") && _currentWeapon is IHasPrimaryAttack weapon)
 		{
-			GD.Print("HIT " + collisionObject2D.Name);
+			weapon.PrimaryAttack();
 		}
 	}
 }

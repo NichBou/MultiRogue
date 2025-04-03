@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dprasp8dr6li8" path="res://scenes/camera/topdown_camera.tscn" id="2_iyvcd"]
 [ext_resource type="PackedScene" uid="uid://dxdqg3nb57q60" path="res://scenes/entities/slime.tscn" id="4_jyhfs"]
 
-[node name="Main" type="Node2D"]
+[node name="Game" type="Node2D"]
 y_sort_enabled = true
 
 [node name="Player" parent="." instance=ExtResource("1_1fn0a")]

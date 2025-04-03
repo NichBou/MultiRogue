@@ -3,7 +3,7 @@ using Godot;
 
 namespace MultiRogue.weapons.hitscan;
 
-public partial class HitScanWeapon : Weapon
+public partial class HitScanWeapon : Weapon, IHasPrimaryAttack
 {
     [Export]
     public HitScanWeaponInfo Info { get; set; } = null!;
@@ -13,8 +13,8 @@ public partial class HitScanWeapon : Weapon
     
     [Export]
     public ShapeCast2D[] Shapes { get; set; } = [];
-
-    public override List<CollisionObject2D> Attack()
+    
+    public virtual void PrimaryAttack()
     {
         var result = new List<CollisionObject2D>();
 
@@ -27,8 +27,6 @@ public partial class HitScanWeapon : Weapon
         {
             CastShape(shape, ref result);
         }
-        
-        return result;
     }
 
     private static void CastRay(RayCast2D ray, ref List<CollisionObject2D> collisions)

@@ -3,7 +3,7 @@ using Godot;
 
 namespace MultiRogue.weapons.hitscan.modern_pistol;
 
-public partial class ModernPistol : HitScanWeapon
+public partial class ModernPistol : AutomaticHitScanWeapon
 {
 	[Export]
 	public Timer LaserTimer { get; set; } = null!;
@@ -11,11 +11,11 @@ public partial class ModernPistol : HitScanWeapon
 	[Export]
 	public PackedScene LaserParticles { get; set; } = null!;
 	
-	public override List<CollisionObject2D> Attack()
+	public override void PrimaryAttack()
 	{
 		SpawnLaserParticles();
 		
-		return base.Attack();
+		base.PrimaryAttack();
 	}
 
 	private void SpawnLaserParticles()
