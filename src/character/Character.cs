@@ -1,6 +1,7 @@
 using Godot;
 using MultiRogue.weapons;
 using MultiRogue.weapons.interfaces;
+using MultiRogue.weapons.interfaces.automatic;
 using Weapon = MultiRogue.weapons.interfaces.Weapon;
 
 namespace MultiRogue.character;
@@ -14,6 +15,7 @@ public partial class Character : CharacterBody2D
 	public override void _Process(double delta)
 	{
 		SetSpriteFlipPosition();
+		ProcessInputForWeapon();
 	}
 
 	public override void _Ready()
@@ -25,23 +27,26 @@ public partial class Character : CharacterBody2D
 	{
 		GetNode<AnimatedSprite2D>("AnimatedSprite2D").FlipH = GetGlobalMousePosition().X < GetGlobalPosition().X;
 	}
-
-	public override void _Input(InputEvent @event)
-	{
-		ProcessInputForWeapon(@event);
-	}
-
-	private void ProcessInputForWeapon(InputEvent @event)
+	
+	private void ProcessInputForWeapon()
 	{
 		if (_currentWeapon == null) 
 			return;
 		
-		if (!@event.IsPressed())
-			return;
+		ProcessPrimaryAttackInput();
+	}
 
-		if (@event.IsAction("PrimaryAttack") && _currentWeapon is IHasPrimaryAttack weapon)
+	private void ProcessPrimaryAttackInput()
+	{
+		switch (_currentWeapon)
 		{
-			weapon.PrimaryAttack();
+			case IHasAutomaticPrimaryAttack autoWeapon when Input.IsActionPressed("primary_attack"):
+				autoWeapon.PrimaryAttack();
+				return;
+			
+			case IHasPrimaryAttack weapon when Input.IsActionJustPressed("primary_attack"):
+				weapon.PrimaryAttack();
+				return;
 		}
 	}
 }

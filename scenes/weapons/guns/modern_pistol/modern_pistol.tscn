@@ -8,8 +8,8 @@
 
 [sub_resource type="Resource" id="Resource_hx7r7"]
 script = ExtResource("3_ll8at")
-CooldownInMilliseconds = 100
-ShapeHitsMultipleObjects = true
+CooldownInMilliseconds = 150
+ShapeHitsMultipleObjects = false
 BaseDamage = 10
 metadata/_custom_type_script = "uid://dokvpofndmj1x"
 

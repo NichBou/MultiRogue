@@ -28,9 +28,13 @@ public partial class ModernPistol : AutomaticHitScanWeapon
 
 	public override void PrimaryAttack()
 	{
-		base.PrimaryAttack();
+		if (HasCooldown())
+		{
+			return;
+		}
 		
 		SpawnLaserParticles();
+		base.PrimaryAttack();
 	}
 
 	private void SpawnLaserParticles()

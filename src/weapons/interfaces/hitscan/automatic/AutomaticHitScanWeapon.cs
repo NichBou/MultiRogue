@@ -1,39 +1,40 @@
 using Godot;
+using MultiRogue.weapons.interfaces.automatic;
 
 namespace MultiRogue.weapons.interfaces.hitscan.automatic;
 
-public abstract partial class AutomaticHitScanWeapon : HitScanWeapon
+public abstract partial class AutomaticHitScanWeapon : HitScanWeapon, IHasAutomaticPrimaryAttack
 {
-    public abstract override IAutomaticHitScanWeaponInfo? Info { get; }
+	public abstract override IAutomaticHitScanWeaponInfo? Info { get; }
+	IAutomaticWeaponInfo? IHasAutomaticPrimaryAttack.Info => Info;
+	
+	protected ulong LastTimeShot;
 
-    protected ulong LastTimeShot;
+	public override void _EnterTree()
+	{
+		base._EnterTree();
+		CancelCooldown();
+	}
 
-    public override void _EnterTree()
-    {
-        base._EnterTree();
-        
-        ResetCooldown();
-    }
-    
-    public override void PrimaryAttack()
-    {
-        if (CheckCooldown())
-        {
-            return;
-        }
-        
-        LastTimeShot = Time.GetTicksMsec();
-        
-        base.PrimaryAttack();
-    }
+	public override void PrimaryAttack()
+	{
+		ResetCooldown();
+		base.PrimaryAttack();
+	}
 
-    protected virtual bool CheckCooldown()
-    {
-        return LastTimeShot + (ulong)Info!.CooldownInMilliseconds > Time.GetTicksMsec();
-    }
+	protected virtual bool HasCooldown()
+	{
+		var timePassed = Time.GetTicksMsec() - LastTimeShot;
+		return timePassed < (ulong)Info!.CooldownInMilliseconds;
+	}
 
-    private void ResetCooldown()
-    {
-        LastTimeShot -= (ulong)Info!.CooldownInMilliseconds + 1;
-    }
+	protected virtual void ResetCooldown()
+	{
+		LastTimeShot = Time.GetTicksMsec();
+	}
+
+	private void CancelCooldown()
+	{
+		LastTimeShot -= (ulong)Info!.CooldownInMilliseconds + 1;
+	}
 }
