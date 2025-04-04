@@ -11,15 +11,17 @@ config_version=5
 [application]
 
 config/name="MultiRogue"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 run/max_fps=60
 
 [display]
 
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/stretch/mode="canvas_items"
-window/stretch/scale=3.0
-window/vsync/vsync_mode=0
+window/stretch/aspect="expand"
+window/stretch/scale=1.5
 
 [dotnet]
 
