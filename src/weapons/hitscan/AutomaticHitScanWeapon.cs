@@ -4,12 +4,17 @@ namespace MultiRogue.weapons.hitscan;
 
 public partial class AutomaticHitScanWeapon : HitScanWeapon, IHasAutomaticPrimaryAttack
 {
-    [Export] public AutomaticWeaponInfo AutomaticPrimaryInfo { get; set; } = null!;
+    [Export] public AutomaticWeaponInfo? AutomaticPrimaryInfo { get; set; }
     
     protected ulong LastTimeShot;
-    
-    protected AutomaticHitScanWeapon()
+
+    public override void _EnterTree()
     {
+        base._EnterTree();
+
+        if (AutomaticPrimaryInfo == null) 
+            GD.PrintErr($"'{nameof(AutomaticPrimaryInfo)}' on object '{Name}' is null");
+        
         ResetCooldown();
     }
     
@@ -27,11 +32,11 @@ public partial class AutomaticHitScanWeapon : HitScanWeapon, IHasAutomaticPrimar
 
     protected virtual bool CheckCooldown()
     {
-        return LastTimeShot + (ulong)AutomaticPrimaryInfo.CooldownInMilliseconds > Time.GetTicksMsec();
+        return LastTimeShot + (ulong)AutomaticPrimaryInfo!.CooldownInMilliseconds > Time.GetTicksMsec();
     }
 
     private void ResetCooldown()
     {
-        LastTimeShot -= (ulong)AutomaticPrimaryInfo.CooldownInMilliseconds + 1;
+        LastTimeShot -= (ulong)AutomaticPrimaryInfo!.CooldownInMilliseconds + 1;
     }
 }

@@ -7,5 +7,5 @@ namespace MultiRogue.weapons;
 /// </summary>
 public interface IHasAutomaticPrimaryAttack : IHasPrimaryAttack
 {
-    AutomaticWeaponInfo AutomaticPrimaryInfo { get; set; }
+    AutomaticWeaponInfo? AutomaticPrimaryInfo { get; set; }
 }
