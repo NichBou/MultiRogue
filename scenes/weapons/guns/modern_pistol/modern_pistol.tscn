@@ -1,36 +1,24 @@
-[gd_scene load_steps=11 format=3 uid="uid://b65hbllapr2k1"]
+[gd_scene load_steps=7 format=3 uid="uid://b65hbllapr2k1"]
 
 [ext_resource type="Texture2D" uid="uid://da0rc7p2s34i6" path="res://assets/sprites/weapons/hitscan/modern_pistol/modern_pistol.png" id="1_cxgda"]
-[ext_resource type="Script" uid="uid://dd548wcrwfuvw" path="res://src/weapons/hitscan/modern_pistol/ModernPistol.cs" id="1_n036r"]
-[ext_resource type="Script" uid="uid://b0reaf2sj6c2l" path="res://src/weapons/hitscan/HitScanWeaponInfo.cs" id="2_t1dw1"]
-[ext_resource type="Script" uid="uid://c1sbcjhoe2t3c" path="res://src/weapons/AutomaticWeaponInfo.cs" id="3_hx7r7"]
+[ext_resource type="Script" uid="uid://crfu4b3xn6v07" path="res://src/weapons/modern_pistol/ModernPistol.cs" id="1_n036r"]
+[ext_resource type="Script" uid="uid://dokvpofndmj1x" path="res://src/weapons/interfaces/hitscan/automatic/AutomaticHitScanWeaponInfo.cs" id="3_ll8at"]
 [ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="3_n036r"]
-[ext_resource type="Script" uid="uid://biachbjube56v" path="res://src/weapons/WeaponBaseInfo.cs" id="5_kao1u"]
 [ext_resource type="PackedScene" uid="uid://tc8pnb20rrjm" path="res://scenes/weapons/guns/modern_pistol/laser_particles.tscn" id="5_ll8at"]
 
-[sub_resource type="Resource" id="Resource_kao1u"]
-script = ExtResource("3_hx7r7")
-CooldownInMilliseconds = 330
-metadata/_custom_type_script = "uid://c1sbcjhoe2t3c"
-
-[sub_resource type="Resource" id="Resource_op304"]
-script = ExtResource("2_t1dw1")
-ShapeHitsMultipleObjects = false
-metadata/_custom_type_script = "uid://b0reaf2sj6c2l"
-
-[sub_resource type="Resource" id="Resource_7jjh5"]
-script = ExtResource("5_kao1u")
-BaseDamage = 15
-metadata/_custom_type_script = "uid://biachbjube56v"
+[sub_resource type="Resource" id="Resource_hx7r7"]
+script = ExtResource("3_ll8at")
+CooldownInMilliseconds = 100
+ShapeHitsMultipleObjects = true
+BaseDamage = 10
+metadata/_custom_type_script = "uid://dokvpofndmj1x"
 
 [node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("LaserTimer", "Rays")]
 script = ExtResource("1_n036r")
 LaserTimer = NodePath("LaserVisualTimer")
 LaserParticles = ExtResource("5_ll8at")
-AutomaticPrimaryInfo = SubResource("Resource_kao1u")
-HitScanInfo = SubResource("Resource_op304")
+WeaponInfo = SubResource("Resource_hx7r7")
 Rays = [NodePath("Offset/RayCast2D")]
-BaseInfo = SubResource("Resource_7jjh5")
 
 [node name="Offset" type="Node2D" parent="."]
 position = Vector2(22, 0)

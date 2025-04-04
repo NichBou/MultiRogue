@@ -1,6 +1,7 @@
 using Godot;
+using MultiRogue.weapons.interfaces.hitscan.automatic;
 
-namespace MultiRogue.weapons.hitscan.modern_pistol;
+namespace MultiRogue.weapons.modern_pistol;
 
 public partial class ModernPistol : AutomaticHitScanWeapon
 {
@@ -9,11 +10,15 @@ public partial class ModernPistol : AutomaticHitScanWeapon
 	
 	[Export]
 	public PackedScene? LaserParticles { get; set; }
+	
+	[Export]
+	public AutomaticHitScanWeaponInfo? WeaponInfo { get; set; }
+	public override IAutomaticHitScanWeaponInfo? Info => WeaponInfo;
 
 	public override void _EnterTree()
 	{
 		base._EnterTree();
-
+		
 		if (LaserTimer == null) 
 			GD.PrintErr($"'{nameof(LaserTimer)}' on object '{Name}' is null");
 

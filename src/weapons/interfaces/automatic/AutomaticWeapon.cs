@@ -1,17 +1,17 @@
 using Godot;
 
-namespace MultiRogue.weapons;
+namespace MultiRogue.weapons.interfaces.automatic;
 
 /// <summary>
 /// Base class for weapons with an automatic primary attack
 /// </summary>
-public abstract partial class AutomaticPrimaryWeapon : Weapon, IHasAutomaticPrimaryAttack
+public abstract partial class AutomaticWeapon : Weapon, IHasAutomaticPrimaryAttack
 {
-    [Export] public AutomaticWeaponInfo AutomaticPrimaryInfo { get; set; } = null!;
+    public abstract override IAutomaticWeaponInfo? Info { get; }
     
     protected ulong LastTimeShot;
 
-    protected AutomaticPrimaryWeapon()
+    protected AutomaticWeapon()
     {
         ResetCooldown();
     }
@@ -28,11 +28,11 @@ public abstract partial class AutomaticPrimaryWeapon : Weapon, IHasAutomaticPrim
 
     protected virtual bool CheckCooldown()
     {
-        return LastTimeShot + (ulong)AutomaticPrimaryInfo.CooldownInMilliseconds > Time.GetTicksMsec();
+        return LastTimeShot + (ulong)Info!.CooldownInMilliseconds > Time.GetTicksMsec();
     }
 
     private void ResetCooldown()
     {
-        LastTimeShot -= (ulong)AutomaticPrimaryInfo.CooldownInMilliseconds + 1;
+        LastTimeShot -= (ulong)Info!.CooldownInMilliseconds + 1;
     }
 }

@@ -1,6 +1,7 @@
 using Godot;
 using MultiRogue.weapons;
-using MultiRogue.weapons.hitscan.modern_pistol;
+using MultiRogue.weapons.interfaces;
+using Weapon = MultiRogue.weapons.interfaces.Weapon;
 
 namespace MultiRogue.character;
 

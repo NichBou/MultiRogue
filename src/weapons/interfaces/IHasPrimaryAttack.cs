@@ -1,4 +1,4 @@
-namespace MultiRogue.weapons;
+namespace MultiRogue.weapons.interfaces;
 
 public interface IHasPrimaryAttack
 {

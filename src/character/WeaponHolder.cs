@@ -1,6 +1,6 @@
 ﻿using System;
 using Godot;
-using MultiRogue.weapons;
+using Weapon = MultiRogue.weapons.interfaces.Weapon;
 
 namespace MultiRogue.character;
 

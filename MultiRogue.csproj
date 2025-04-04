@@ -5,6 +5,6 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Folder Include="src\weapons\projectile\" />
+    <Folder Include="src\weapons\interfaces\projectile\" />
   </ItemGroup>
 </Project>

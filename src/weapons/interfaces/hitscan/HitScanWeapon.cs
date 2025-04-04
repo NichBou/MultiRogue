@@ -1,26 +1,17 @@
 using System.Collections.Generic;
 using Godot;
 
-namespace MultiRogue.weapons.hitscan;
+namespace MultiRogue.weapons.interfaces.hitscan;
 
-public partial class HitScanWeapon : Weapon, IHasPrimaryAttack
+public abstract partial class HitScanWeapon : Weapon, IHasPrimaryAttack
 {
-    [Export]
-    public HitScanWeaponInfo? HitScanInfo { get; set; }
+    public abstract override IHitScanWeaponInfo? Info { get; }
     
     [Export]
     public RayCast2D[] Rays { get; set; } = [];
     
     [Export]
     public ShapeCast2D[] Shapes { get; set; } = [];
-
-    public override void _EnterTree()
-    {
-        base._EnterTree();
-        
-        if (HitScanInfo == null) 
-            GD.PrintErr($"'{nameof(HitScanInfo)}' on object '{Name}' is null");
-    }
 
     public virtual void PrimaryAttack()
     {
@@ -49,7 +40,7 @@ public partial class HitScanWeapon : Weapon, IHasPrimaryAttack
 
     private void CastShape(ShapeCast2D shape, ref List<CollisionObject2D> collisions)
     {
-        if (!HitScanInfo!.ShapeHitsMultipleObjects)
+        if (!Info!.ShapeHitsMultipleObjects)
         {
             var collider = (CollisionObject2D?)shape.GetCollider(0);
             

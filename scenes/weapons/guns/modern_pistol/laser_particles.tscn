@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://tc8pnb20rrjm"]
 
-[ext_resource type="Script" uid="uid://dlk25blowepk4" path="res://src/weapons/hitscan/modern_pistol/laser_particles.gd" id="1_5mbtn"]
+[ext_resource type="Script" uid="uid://dmls5t3h1tuhw" path="res://src/weapons/modern_pistol/laser_particles.gd" id="1_5mbtn"]
 
 [sub_resource type="Animation" id="Animation_wlkvb"]
 length = 0.001
