@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxdqg3nb57q60"]
+
+[ext_resource type="Texture2D" uid="uid://b7dq8l8466hm4" path="res://assets/sprites/entities/slime/slime.png" id="1_10iln"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5ax0t"]
+radius = 4.0
+height = 14.0
+
+[node name="Slime" type="CharacterBody2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_10iln")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_5ax0t")

@@ -1,8 +1,40 @@
-[gd_scene load_steps=2 format=3 uid="uid://b65hbllapr2k1"]
+[gd_scene load_steps=7 format=3 uid="uid://b65hbllapr2k1"]
 
-[ext_resource type="Texture2D" uid="uid://da0rc7p2s34i6" path="res://assets/sprites/weapons/guns/modern_pistol/modern_pistol.png" id="1_cxgda"]
+[ext_resource type="Texture2D" uid="uid://da0rc7p2s34i6" path="res://assets/sprites/weapons/hitscan/modern_pistol/modern_pistol.png" id="1_cxgda"]
+[ext_resource type="Script" uid="uid://crfu4b3xn6v07" path="res://src/weapons/modern_pistol/ModernPistol.cs" id="1_n036r"]
+[ext_resource type="Script" uid="uid://dokvpofndmj1x" path="res://src/weapons/interfaces/hitscan/automatic/AutomaticHitScanWeaponInfo.cs" id="3_ll8at"]
+[ext_resource type="Texture2D" uid="uid://dmk6gx7lytxsk" path="res://assets/sprites/character/character_hand.png" id="3_n036r"]
+[ext_resource type="PackedScene" uid="uid://tc8pnb20rrjm" path="res://scenes/weapons/guns/modern_pistol/laser_particles.tscn" id="5_ll8at"]
 
-[node name="ModernPistol" type="Node2D"]
+[sub_resource type="Resource" id="Resource_hx7r7"]
+script = ExtResource("3_ll8at")
+CooldownInMilliseconds = 150
+ShapeHitsMultipleObjects = false
+BaseDamage = 10
+metadata/_custom_type_script = "uid://dokvpofndmj1x"
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="ModernPistol" type="Node2D" node_paths=PackedStringArray("LaserTimer", "Rays")]
+script = ExtResource("1_n036r")
+LaserTimer = NodePath("LaserVisualTimer")
+LaserParticles = ExtResource("5_ll8at")
+WeaponInfo = SubResource("Resource_hx7r7")
+Rays = [NodePath("Offset/RayCast2D")]
+
+[node name="Offset" type="Node2D" parent="."]
+position = Vector2(22, 0)
+
+[node name="GunSprite" type="Sprite2D" parent="Offset"]
+position = Vector2(-8.48207, 1.97991)
 texture = ExtResource("1_cxgda")
+offset = Vector2(0.5, 0)
+
+[node name="HandSprite" type="Sprite2D" parent="Offset"]
+position = Vector2(-12.538, 3.4175)
+texture = ExtResource("3_n036r")
+
+[node name="RayCast2D" type="RayCast2D" parent="Offset"]
+target_position = Vector2(150, 0)
+
+[node name="LaserVisualTimer" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
