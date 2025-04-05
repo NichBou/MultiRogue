@@ -1,6 +1,5 @@
-[gd_scene load_steps=6 format=3 uid="uid://do4wx4u38c6a4"]
+[gd_scene load_steps=5 format=3 uid="uid://do4wx4u38c6a4"]
 
-[ext_resource type="PackedScene" uid="uid://d3lt4trm1v38" path="res://scenes/character/character.tscn" id="1_iywne"]
 [ext_resource type="PackedScene" uid="uid://dipnhopb5q12j" path="res://scenes/grass/mini_grass.tscn" id="2_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dprasp8dr6li8" path="res://scenes/camera/topdown_camera.tscn" id="3_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://dxdqg3nb57q60" path="res://scenes/entities/slime.tscn" id="4_gee14"]
@@ -9,9 +8,7 @@
 [node name="Game" type="Node2D"]
 y_sort_enabled = true
 
-[node name="Player" parent="." instance=ExtResource("1_iywne")]
-y_sort_enabled = false
-position = Vector2(44, -22)
+[node name="Players" type="Node2D" parent="." groups=["player_spawnpoints"]]
 
 [node name="Grass" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -37,8 +34,7 @@ position = Vector2(10, -86)
 [node name="MiniGrass7" parent="Grass" instance=ExtResource("2_p57ef")]
 position = Vector2(-139, -91)
 
-[node name="TopdownCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_u5sy4")]
-target = NodePath("../Player")
+[node name="TopdownCamera" parent="." instance=ExtResource("3_u5sy4")]
 
 [node name="Slimes" type="Node2D" parent="."]
 
@@ -59,4 +55,9 @@ position = Vector2(-37, -66)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="MultiplayerUI" parent="CanvasLayer" instance=ExtResource("5_0tnpc")]
+[node name="MultiplayerUI" parent="CanvasLayer" node_paths=PackedStringArray("player_spawn") instance=ExtResource("5_0tnpc")]
+player_spawn = NodePath("../../Players")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://d3lt4trm1v38")
+spawn_path = NodePath("../Players")

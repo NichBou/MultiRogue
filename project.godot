@@ -15,6 +15,10 @@ run/main_scene="res://scenes/game.tscn"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 run/max_fps=60
 
+[autoload]
+
+MultiplayerManager="*res://src/multiplayer/multiplayer_manager.gd"
+
 [display]
 
 window/size/viewport_width=640
@@ -26,6 +30,10 @@ window/stretch/scale=1.5
 [dotnet]
 
 project/assembly_name="TestingProject"
+
+[global_group]
+
+player_spawnpoints=""
 
 [input]
 

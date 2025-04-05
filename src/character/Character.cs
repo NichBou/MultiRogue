@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using MultiRogue.weapons;
 using MultiRogue.weapons.interfaces;
@@ -14,12 +15,25 @@ public partial class Character : CharacterBody2D
 
 	public override void _Process(double delta)
 	{
+		if (!IsMultiplayerAuthority())
+		{
+			GetNode("StateMachine").QueueFree();
+			return;
+		}
+		
 		SetSpriteFlipPosition();
 		ProcessInputForWeapon();
 	}
 
+	public override void _EnterTree()
+	{
+		SetMultiplayerAuthority(Convert.ToInt32(Name.ToString()));
+	}
+
 	public override void _Ready()
 	{
+		if (!IsMultiplayerAuthority()) return;
+		
 		_currentWeapon = WeaponHolder.SpawnWeapon();
 	}
 
