@@ -17,10 +17,10 @@ public partial class Character : CharacterBody2D
 	{
 		if (!IsMultiplayerAuthority())
 		{
-			GetNode("StateMachine").QueueFree();
 			return;
 		}
-		
+
+		SetCameraTarget();
 		SetSpriteFlipPosition();
 		ProcessInputForWeapon();
 	}
@@ -37,6 +37,12 @@ public partial class Character : CharacterBody2D
 		_currentWeapon = WeaponHolder.SpawnWeapon();
 	}
 
+	private void SetCameraTarget()
+	{
+		var camera = GetTree().GetNodesInGroup("topdown_camera")[0];
+		camera.Call("set_target", this);
+	}
+	
 	private void SetSpriteFlipPosition()
 	{
 		GetNode<AnimatedSprite2D>("AnimatedSprite2D").FlipH = GetGlobalMousePosition().X < GetGlobalPosition().X;

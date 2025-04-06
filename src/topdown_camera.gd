@@ -10,3 +10,6 @@ func _process(_delta: float) -> void:
 		var desired_position: Vector2 = target.global_position.lerp(global_mouse_pos, mouse_affect_strength)
 		
 		self.position = desired_position
+
+func set_target(new_target):
+	target = new_target

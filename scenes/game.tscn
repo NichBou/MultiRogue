@@ -8,6 +8,10 @@
 [node name="Game" type="Node2D"]
 y_sort_enabled = true
 
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("uid://d3lt4trm1v38")
+spawn_path = NodePath("../Players")
+
 [node name="Players" type="Node2D" parent="." groups=["player_spawnpoints"]]
 
 [node name="Grass" type="Node2D" parent="."]
@@ -57,7 +61,3 @@ position = Vector2(-37, -66)
 
 [node name="MultiplayerUI" parent="CanvasLayer" node_paths=PackedStringArray("player_spawn") instance=ExtResource("5_0tnpc")]
 player_spawn = NodePath("../../Players")
-
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("uid://d3lt4trm1v38")
-spawn_path = NodePath("../Players")

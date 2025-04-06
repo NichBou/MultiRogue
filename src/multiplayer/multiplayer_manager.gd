@@ -4,6 +4,7 @@ var peer = ENetMultiplayerPeer.new()
 const PLAYER = preload("res://scenes/character/character.tscn")
 @onready var player_spawnpoint = get_tree().get_nodes_in_group("player_spawnpoints")[0]
 
+
 func create_server():
 	peer.create_server(25565)
 	multiplayer.multiplayer_peer = peer
