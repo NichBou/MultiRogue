@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 
@@ -8,11 +9,11 @@ public partial class StateMachine : Node2D
 {
 	[Export] public StateMachineState InitialState { get; set; } = null!;
 	[Export] public StateMachineState DefaultState { get; set; } = null!;
-	[Export] public MoveInputComponent MoveInputComponent { get; set; } = null!;
-	[Export] public AnimationTree AnimationTree { get; set; } = null!;
-	[Export] public CharacterBody2D CharacterBody { get; set; } = null!;
-	
-	private StateMachineState _currentState = null!;
+
+	private List<StateMachineState> _states = [];
+	private int _currentStateIndex;
+
+	private StateMachineState CurrentState => _states[_currentStateIndex];
 
 	public override void _Ready()
 	{
@@ -31,20 +32,41 @@ public partial class StateMachine : Node2D
 		}
 
 		LoadChildrenStates();
-		
-		
-		_currentState = InitialState;
-		_currentState.OnEnter();
+
+		_currentStateIndex = GetIndexOfState(InitialState);
+		CurrentState.OnEnter();
 	}
 
 	public override void _Process(double delta)
 	{
-		CheckStateResult(_currentState.OnProcess(delta));
+		var resultState = CurrentState.OnProcess(delta);
+		
+		if (IsMultiplayerAuthority())
+		{
+			resultState = CurrentState.OnProcessAuthority(delta) ?? resultState;
+		}
+		else
+		{
+			resultState = CurrentState.OnProcessPuppet(delta) ?? resultState;
+		}
+		
+		CheckStateResult(resultState);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		CheckStateResult(_currentState.OnProcessPhysics(delta));
+		var resultState = CurrentState.OnPhysicsProcess(delta);
+		
+		if (IsMultiplayerAuthority())
+		{
+			resultState = CurrentState.OnProcessPhysicsAuthority(delta) ?? resultState;
+		}
+		else
+		{
+			resultState = CurrentState.OnProcessPhysicsPuppet(delta) ?? resultState;
+		}
+		
+		CheckStateResult(resultState);
 	}
 
 	private void CheckStateResult(StateMachineState? result)
@@ -57,24 +79,21 @@ public partial class StateMachine : Node2D
 		TransitionToState(result);
 	}
 
-	private void TransitionToState(StateMachineState newState)
+	private int GetIndexOfState(StateMachineState state) => _states.IndexOf(state);
+	
+	private void TransitionToState(int index)
 	{
-		_currentState.OnExit();
-		_currentState = newState;
-		_currentState.OnEnter();
+		CurrentState.OnExit();
+		_currentStateIndex = index;
+		CurrentState.OnEnter();
 	}
+	
+	private void TransitionToState(StateMachineState state) => TransitionToState(GetIndexOfState(state));
 
 	private void LoadChildrenStates()
 	{
-		foreach (var state in GetChildren().OfType<StateMachineState>())
-		{
-			state.Init(
-				this, 
-				MoveInputComponent, 
-				DefaultState, 
-				CharacterBody,
-				AnimationTree,
-				(AnimationNodeStateMachinePlayback)AnimationTree.Get("parameters/playback"));
-		}
+		_states = GetChildren().OfType<StateMachineState>().ToList();
+		
+		_states.ForEach(x => x.Init(this, DefaultState));
 	}
 }

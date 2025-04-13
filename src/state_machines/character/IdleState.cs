@@ -5,6 +5,7 @@ namespace MultiRogue.state_machines.character;
 public partial class IdleState : StateMachineState
 {
     [Export] public StateMachineState RunState { get; set; } = null!;
+    [Export] public CharacterData Data { get; set; } = null!;
 
     public override void OnInit()
     {
@@ -17,13 +18,13 @@ public partial class IdleState : StateMachineState
 
     public override StateMachineState? OnEnter()
     {
-        AnimationStateMachine.Travel("idle");
+        Data.AnimationStateMachine.Travel("idle");
         return null;
     }
 
     public override StateMachineState? OnProcess(double delta)
     {
-        var inputVectorLength = MoveInput.GetInputVector().Length();
+        var inputVectorLength = Data.InputComponent.MoveInput.Length();
         return inputVectorLength > 0.1 ? RunState : null;
     }
 }

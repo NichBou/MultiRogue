@@ -5,28 +5,29 @@ namespace MultiRogue.state_machines.character;
 public partial class RunState : StateMachineState
 {
     [Export] public float RunSpeed { get; set; } = 90.0f;
+    [Export] public CharacterData Data { get; set; } = null!;
     
     private Vector2 _inputVector;
 
     public override StateMachineState? OnEnter()
     {
-        AnimationStateMachine.Travel("move");
+        Data.AnimationStateMachine.Travel("move");
         return null;
     }
     
     public override StateMachineState? OnProcess(double delta)
     {
-        _inputVector = MoveInput.GetInputVector();
+        _inputVector = Data.InputComponent.MoveInput;
 
         UpdateAnimationBlendPosition();
 
         return _inputVector.Length() < 0.1 ? DefaultState : null;
     }
 
-    public override StateMachineState? OnProcessPhysics(double delta)
+    public override StateMachineState? OnProcessPhysicsAuthority(double delta)
     {
-        CharacterBody.Velocity = _inputVector * RunSpeed;
-        CharacterBody.MoveAndSlide();
+        Data.CharacterBody.Velocity = _inputVector * RunSpeed;
+        Data.CharacterBody.MoveAndSlide();
 
         return null;
     }
@@ -36,6 +37,6 @@ public partial class RunState : StateMachineState
         var mouseVector = GetGlobalMousePosition() - GlobalPosition;
         var blendPosition = mouseVector.Dot(_inputVector);
         
-        AnimationTree.Set("parameters/move/blend_position", blendPosition);
+        Data.AnimationTree.Set("parameters/move/blend_position", blendPosition);
     }
 }

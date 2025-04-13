@@ -1,11 +1,12 @@
-[gd_scene load_steps=32 format=3 uid="uid://d3lt4trm1v38"]
+[gd_scene load_steps=33 format=3 uid="uid://d3lt4trm1v38"]
 
-[ext_resource type="Script" uid="uid://bu58fdv5xd8g7" path="res://src/character/Character.cs" id="1_bix7t"]
+[ext_resource type="Script" uid="uid://c4psr3eqsmqx" path="res://src/character/PlayerCharacter.cs" id="1_bix7t"]
 [ext_resource type="Texture2D" uid="uid://dnvjxs66ia8fp" path="res://assets/sprites/character/character_spreadsheet.png" id="1_pphc0"]
-[ext_resource type="Script" uid="uid://c5txv3yem6wnc" path="res://src/state_machines/character/CharacterMoveInputComponent.cs" id="2_q52vl"]
+[ext_resource type="Script" uid="uid://rpbq7rbl0inf" path="res://src/state_machines/character/CharacterInputComponent.cs" id="2_q52vl"]
 [ext_resource type="Script" uid="uid://biwfy4ielwp4c" path="res://src/state_machines/character/IdleState.cs" id="3_bblvu"]
 [ext_resource type="Script" uid="uid://bnnvuaphm1xl5" path="res://src/state_machines/StateMachine.cs" id="3_l884r"]
 [ext_resource type="PackedScene" uid="uid://b65hbllapr2k1" path="res://scenes/weapons/guns/modern_pistol/modern_pistol.tscn" id="4_fgi2k"]
+[ext_resource type="Script" uid="uid://invjk7682f0b" path="res://src/state_machines/character/CharacterData.cs" id="4_l884r"]
 [ext_resource type="Script" uid="uid://djkuqs1hjc12m" path="res://src/state_machines/character/RunState.cs" id="4_q52vl"]
 [ext_resource type="Script" uid="uid://ck401c4sn8s6n" path="res://src/character/WeaponHolder.cs" id="7_bix7t"]
 
@@ -251,30 +252,41 @@ graph_offset = Vector2(-256, -62)
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath("AnimatedSprite2D:flip_h")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("StateMachine/InputComponent:MoveInput")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
 [node name="Character" type="CharacterBody2D" node_paths=PackedStringArray("WeaponHolder")]
 y_sort_enabled = true
 script = ExtResource("1_bix7t")
 WeaponHolder = NodePath("WeaponHolder")
 
-[node name="MoveInputComponent" type="Node2D" parent="."]
+[node name="StateMachine" type="Node2D" parent="." node_paths=PackedStringArray("InitialState", "DefaultState")]
+script = ExtResource("3_l884r")
+InitialState = NodePath("IdleState")
+DefaultState = NodePath("IdleState")
+
+[node name="InputComponent" type="Node2D" parent="StateMachine"]
 script = ExtResource("2_q52vl")
 
-[node name="StateMachine" type="Node2D" parent="." node_paths=PackedStringArray("InitialState", "DefaultState", "MoveInputComponent", "AnimationTree", "CharacterBody")]
-script = ExtResource("3_l884r")
-InitialState = NodePath("Idle")
-DefaultState = NodePath("Idle")
-MoveInputComponent = NodePath("../MoveInputComponent")
-AnimationTree = NodePath("../AnimationTree")
-CharacterBody = NodePath("..")
+[node name="Data" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("AnimationTree", "CharacterBody", "InputComponent")]
+script = ExtResource("4_l884r")
+AnimationTree = NodePath("../../AnimationTree")
+CharacterBody = NodePath("../..")
+InputComponent = NodePath("../InputComponent")
 
-[node name="Idle" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("RunState")]
+[node name="IdleState" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("RunState", "Data")]
 script = ExtResource("3_bblvu")
-RunState = NodePath("../Run")
+RunState = NodePath("../RunState")
+Data = NodePath("../Data")
 
-[node name="Run" type="Node2D" parent="StateMachine"]
+[node name="RunState" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("Data")]
 scale = Vector2(1.08779, 1.01032)
 script = ExtResource("4_q52vl")
+Data = NodePath("../Data")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 2

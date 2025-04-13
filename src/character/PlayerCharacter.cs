@@ -1,18 +1,17 @@
 using System;
 using Godot;
-using MultiRogue.weapons;
 using MultiRogue.weapons.interfaces;
 using MultiRogue.weapons.interfaces.automatic;
 using Weapon = MultiRogue.weapons.interfaces.Weapon;
 
 namespace MultiRogue.character;
 
-public partial class Character : CharacterBody2D
+public partial class PlayerCharacter : CharacterBody2D
 {
 	[Export] public WeaponHolder WeaponHolder { get; set; } = null!;
 
 	private Weapon? _currentWeapon;
-
+	
 	public override void _Process(double delta)
 	{
 		if (!IsMultiplayerAuthority())
