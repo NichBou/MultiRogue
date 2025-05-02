@@ -10,6 +10,9 @@ public partial class WeaponHolder : Node2D
 
     public override void _Process(double delta)
     {
+        if (!IsMultiplayerAuthority())
+            return;
+        
         UpdateRotation();
         UpdateScale();
     }

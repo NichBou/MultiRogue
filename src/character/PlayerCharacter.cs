@@ -31,8 +31,6 @@ public partial class PlayerCharacter : CharacterBody2D
 
 	public override void _Ready()
 	{
-		if (!IsMultiplayerAuthority()) return;
-		
 		_currentWeapon = WeaponHolder.SpawnWeapon();
 	}
 
@@ -47,6 +45,9 @@ public partial class PlayerCharacter : CharacterBody2D
 		GetNode<AnimatedSprite2D>("AnimatedSprite2D").FlipH = GetGlobalMousePosition().X < GetGlobalPosition().X;
 	}
 	
+	/// <summary>
+	/// Checks player inputs and triggers possible 
+	/// </summary>
 	private void ProcessInputForWeapon()
 	{
 		if (_currentWeapon == null) 

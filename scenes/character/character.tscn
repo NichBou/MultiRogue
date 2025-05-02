@@ -258,6 +258,12 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath("StateMachine/InputComponent:MoveInput")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath("WeaponHolder:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("WeaponHolder:scale:y")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [node name="Character" type="CharacterBody2D" node_paths=PackedStringArray("WeaponHolder")]
 y_sort_enabled = true
@@ -272,7 +278,7 @@ DefaultState = NodePath("IdleState")
 [node name="InputComponent" type="Node2D" parent="StateMachine"]
 script = ExtResource("2_q52vl")
 
-[node name="Data" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("AnimationTree", "CharacterBody", "InputComponent")]
+[node name="CharacterData" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("AnimationTree", "CharacterBody", "InputComponent")]
 script = ExtResource("4_l884r")
 AnimationTree = NodePath("../../AnimationTree")
 CharacterBody = NodePath("../..")
@@ -281,12 +287,12 @@ InputComponent = NodePath("../InputComponent")
 [node name="IdleState" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("RunState", "Data")]
 script = ExtResource("3_bblvu")
 RunState = NodePath("../RunState")
-Data = NodePath("../Data")
+Data = NodePath("../CharacterData")
 
 [node name="RunState" type="Node2D" parent="StateMachine" node_paths=PackedStringArray("Data")]
 scale = Vector2(1.08779, 1.01032)
 script = ExtResource("4_q52vl")
-Data = NodePath("../Data")
+Data = NodePath("../CharacterData")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 z_index = 2
